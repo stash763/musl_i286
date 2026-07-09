@@ -1,6 +1,28 @@
 /* OS/2 error codes mapped to errno values */
 /* Map OS/2 API return codes to standard errno values */
 
+/* Standard POSIX errors needed by musl */
+#define ENOSYS         38   /* Function not implemented */
+#define ENOENT          2   /* No such file or directory */
+#define EINTR           4   /* Interrupted system call */
+#define EIO             5   /* I/O error */
+#define EBADF           9   /* Bad file number */
+#define EAGAIN         11   /* Try again */
+#define ENOMEM         12   /* Out of memory */
+#define EACCES         13   /* Permission denied */
+#define EFAULT         14   /* Bad address */
+#define EBUSY          16   /* Device or resource busy */
+#define EEXIST         17   /* File exists */
+#define ENODEV         19   /* No such device */
+#define ENOTDIR        20   /* Not a directory */
+#define EISDIR         21   /* Is a directory */
+#define EINVAL         22   /* Invalid argument */
+#define ENFILE         23   /* File table overflow */
+#define EMFILE         24   /* Too many open files */
+#define EPIPE          32   /* Broken pipe */
+#define EDOM           33   /* Math argument out of domain */
+#define ERANGE         34   /* Math result not representable */
+
 #define EERROR_BAD_COMMAND     1   /* ERROR_BAD_COMMAND */
 #define EERROR_BAD_ENVIRONMENT 10  /* ERROR_BAD_ENVIRONMENT */
 #define EERROR_BAD_FORMAT      11  /* ERROR_BAD_FORMAT */
@@ -51,6 +73,65 @@
 #define EERROR_NOT_JOINED      155 /* ERROR_NOT_JOINED */
 #define EERROR_NO_DATA         232 /* ERROR_NO_DATA */
 #define EERROR_PIPE_NOT_CONNECTED 233 /* ERROR_PIPE_NOT_CONNECTED */
+/* Additional POSIX error numbers */
+#define EOVERFLOW      75   /* Value too large for defined data type */
+#define EILSEQ         84   /* Illegal byte sequence */
+#define ENOSPC         28   /* No space left on device */
+#define ESPIPE         29   /* Illegal seek */
+#define EROFS          30   /* Read-only file system */
+#define EMLINK         31   /* Too many links */
+#define EPIPE          32   /* Broken pipe */
+#define EDOM           33   /* Math argument out of domain */
+#define ERANGE         34   /* Math result not representable */
+#define EDEADLK        35   /* Deadlock avoided */
+#define ENAMETOOLONG   36   /* File name too long */
+#define ENOLCK         37   /* No locks available */
+#define ENOSYS         38   /* Function not implemented */
+#define ENOTEMPTY      39   /* Directory not empty */
+#define ELOOP          40   /* Too many levels of symbolic links */
+#define ENOMSG         42   /* No message of desired type */
+#define EIDRM          43   /* Identifier removed */
+#define ECHRNG         44   /* Channel number out of range */
+#define EL2NSYNC       45   /* Level 2 not synchronized */
+#define EL3HLT         46   /* Level 3 halted */
+#define EL3RST         47   /* Level 3 reset */
+#define ELNRNG         48   /* Link number out of range */
+#define EUNATCH        49   /* Protocol driver not attached */
+#define ENOCSI         50   /* No CSI structure available */
+#define EL2HLT         51   /* Level 2 halted */
+#define EBADE         52   /* Invalid exchange */
+#define EBADR         53   /* Invalid request descriptor */
+#define EXFULL        54   /* Exchange full */
+#define ENOANO        55   /* No anode */
+#define EBADRQC       56   /* Invalid request code */
+#define EBADSLT       57   /* Invalid slot */
+#define EBFONT        59   /* Bad font file format */
+#define ENOSTR        60   /* Device not a stream */
+#define ENODATA       61   /* No data available */
+#define ETIME         62   /* Timer expired */
+#define ENOSR         63   /* Out of streams resources */
+#define ENONET        64   /* Machine is not on the network */
+#define ENOPKG        65   /* Package not installed */
+#define EREMOTE       66   /* Object is remote */
+#define ENOLINK       67   /* Link has been severed */
+#define EADV          68   /* Advertise error */
+#define ESRMNT        69   /* Srmount error */
+#define ECOMM         70   /* Communication error on send */
+#define EPROTO        71   /* Protocol error */
+#define EMULTIHOP     72   /* Multihop attempted */
+#define EDOTDOT       73   /* RFS specific error */
+#define EBADMSG       74   /* Bad message */
+#define ENOTUNIQ      76   /* Name not unique on network */
+#define EBADFD        77   /* File descriptor in bad state */
+#define EREMCHG       78   /* Remote address changed */
+#define ELIBACC       79   /* Can not access a needed shared library */
+#define ELIBBAD       80   /* Accessing a corrupted shared library */
+#define ELIBSCN       81   /* .lib section in a.out corrupted */
+#define ELIBMAX       82   /* Attempting to link in too many shared libraries */
+#define ELIBEXEC      83   /* Cannot exec a shared library directly */
+#define ENOTRECOVERABLE 131 /* State not recoverable */
+#define EOWNERDEAD    130   /* Owner died */
+
 #define EERROR_MORE_DATA       234 /* ERROR_MORE_DATA */
 #define EERROR_OPERATION_ABORTED 995 /* ERROR_OPERATION_ABORTED */
 #define EERROR_IO_INCOMPLETE   996 /* ERROR_IO_INCOMPLETE */
