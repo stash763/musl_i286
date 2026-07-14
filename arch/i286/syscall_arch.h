@@ -52,3 +52,28 @@ static inline long __syscall6(long n, long a1, long a2, long a3, long a4, long a
 
 #define __syscall_cp(...) __syscall(__VA_ARGS__)
 #define __syscall_cp_sysnr(n, ...) __syscall(n, __VA_ARGS__)
+
+/* OS/2-specific syscall numbers (stub values for compilation) */
+/* These are not real OS/2 syscall numbers - they exist only to allow compilation */
+/* The actual syscalls are replaced in higher-level musl code for OS/2 */
+#ifndef SYS_ppoll_time64
+#define SYS_ppoll_time64 (-1)
+#endif
+#ifndef SYS_ppoll
+#define SYS_ppoll SYS_ppoll_time64
+#endif
+#ifndef SYS_rt_sigaction
+#define SYS_rt_sigaction (-2)
+#endif
+#ifndef SYS_tkill
+#define SYS_tkill (-3)
+#endif
+#ifndef SYS_rt_sigprocmask
+#define SYS_rt_sigprocmask (-4)
+#endif
+#ifndef SYS_exit
+#define SYS_exit (-5)
+#endif
+#ifndef SYS_exit_group
+#define SYS_exit_group SYS_exit
+#endif

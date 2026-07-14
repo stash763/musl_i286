@@ -131,6 +131,7 @@ static inline int a_clz_64(unsigned long long x)
     return a_clz_32(y) + 32;
 }
 
+#define a_ctz_l a_ctz_l
 static inline int a_ctz_l(unsigned long x)
 {
     return (sizeof(long) < 8) ? a_ctz_32(x) : a_ctz_64(x);

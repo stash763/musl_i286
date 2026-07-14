@@ -137,3 +137,60 @@
 #define EERROR_IO_INCOMPLETE   996 /* ERROR_IO_INCOMPLETE */
 #define EERROR_IO_PENDING      997 /* ERROR_IO_PENDING */
 #define EERROR_NOACCESS        998 /* ERROR_NOACCESS */
+
+/* Additional error codes needed for strerror */
+#define ENOTTY         25   /* Not a tty */
+#define EPERM           1   /* Operation not permitted */
+#define ESRCH           3   /* No such process */
+#define EXDEV          18   /* Cross-device link */
+#define ECONNRESET     104  /* Connection reset by peer */
+#define ETIMEDOUT      110  /* Operation timed out */
+#define ECONNREFUSED   111  /* Connection refused */
+#define EHOSTDOWN      112  /* Host is down */
+#define EHOSTUNREACH   113  /* Host is unreachable */
+#define EADDRINUSE      98  /* Address in use */
+#define ENXIO           6   /* No such device or address */
+#define ENOTBLK        15   /* Block device required */
+#define ETXTBSY        26   /* Text file busy */
+#define ENOEXEC         8   /* Exec format error */
+#define E2BIG           7   /* Argument list too long */
+#define ECHILD         10   /* No child process */
+#define EFBIG          27   /* File too large */
+#define ECANCELED      125  /* Operation canceled */
+#define ENOTSOCK       88   /* Not a socket */
+#define EDESTADDRREQ   89   /* Destination address required */
+#define EMSGSIZE       90   /* Message too long */
+#define EPROTOTYPE     91   /* Protocol wrong type for socket */
+#define ENOPROTOOPT    92   /* Protocol not available */
+#define EPROTONOSUPPORT 93  /* Protocol not supported */
+#define ESOCKTNOSUPPORT 94  /* Socket type not supported */
+#define EPFNOSUPPORT   96   /* Protocol family not supported */
+#define EAFNOSUPPORT   97   /* Address family not supported by protocol */
+#define ENETDOWN       100  /* Network is down */
+#define ENETUNREACH    101  /* Network is unreachable */
+#define ENETRESET      102  /* Network dropped connection on reset */
+#define ECONNABORTED   103  /* Software caused connection abort */
+#define ENOBUFS        105  /* No buffer space available */
+#define EISCONN        106  /* Transport endpoint is already connected */
+#define ENOTCONN       107  /* Transport endpoint is not connected */
+#define ESHUTDOWN      108  /* Cannot send after transport endpoint shutdown */
+#define ETOOMANYREFS   109  /* Too many references: can't splice */
+#define EALREADY       114  /* Operation already in progress */
+#define EINPROGRESS    115  /* Operation now in progress */
+#define ESTALE         116  /* Stale NFS file handle */
+#define EUCLEAN        117  /* Structure needs cleaning */
+#define ENOTNAM        118  /* Not a XENIX named type file */
+#define ENAVAIL        119  /* No XENIX semaphores available */
+#define EISNAM         120  /* Is a named type file */
+#define EREMOTEIO      121  /* Remote I/O error */
+#define EDQUOT         122  /* Disk quota exceeded */
+#define ENOMEDIUM      123  /* No medium found */
+#define EMEDIUMTYPE    124  /* Wrong medium type */
+
+/* More error codes needed for strerror */
+#define ENOTSUP        95   /* Operation not supported */
+#define EADDRNOTAVAIL  99   /* Address not available */
+#define ENOKEY         126  /* Required key not available */
+#define EKEYEXPIRED    127  /* Key has expired */
+#define EKEYREVOKED    128  /* Key has been revoked */
+#define EKEYREJECTED   129  /* Key was rejected by service */

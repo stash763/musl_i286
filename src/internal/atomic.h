@@ -289,10 +289,12 @@ static inline int a_ctz_64(uint64_t x)
 }
 #endif
 
+#ifndef a_ctz_l
 static inline int a_ctz_l(unsigned long x)
 {
 	return (sizeof(long) < 8) ? a_ctz_32(x) : a_ctz_64(x);
 }
+#endif
 
 #ifndef a_clz_64
 #define a_clz_64 a_clz_64
