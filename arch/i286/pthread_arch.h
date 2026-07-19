@@ -8,7 +8,7 @@ static inline uintptr_t __get_tp(void)
 
 #define TP_ADJ(p) (p)
 
-#define MC_PC eip
+#define MC_PC gregs[REG_EIP]
 
 /* No TLS_ABOVE_TP for initial port */
 /* No TLS_ABOVE_TP */

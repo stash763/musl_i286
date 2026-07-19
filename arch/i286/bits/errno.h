@@ -189,6 +189,7 @@
 
 /* More error codes needed for strerror */
 #define ENOTSUP        95   /* Operation not supported */
+#define EOPNOTSUPP     95   /* Operation not supported (same as ENOTSUP) */
 #define EADDRNOTAVAIL  99   /* Address not available */
 #define ENOKEY         126  /* Required key not available */
 #define EKEYEXPIRED    127  /* Key has expired */

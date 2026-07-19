@@ -16,9 +16,9 @@ void *__copy_tls(unsigned char *mem)
     return &__libc;
 }
 
-void __init_tls(long *auxv)
+void __init_tls(size_t *v)
 {
-    (void)auxv;
+    (void)v;
     /* No TLS initialization for initial port */
 }
 

@@ -1,18 +1,21 @@
-/* OS/2 kernel stat structure */
-/* Maps to DosFindFirst/DosQFileInfo file information */
-
 struct kstat {
-    unsigned long st_dev;
-    unsigned long st_ino;
-    unsigned short st_mode;
-    unsigned short st_nlink;
-    unsigned short st_uid;
-    unsigned short st_gid;
-    unsigned long st_rdev;
-    long st_size;
-    unsigned long st_blksize;
-    long st_blocks;
-    long st_atime;
-    long st_mtime;
-    long st_ctime;
+    dev_t st_dev;
+    int __st_dev_padding;
+    long __st_ino_truncated;
+    mode_t st_mode;
+    nlink_t st_nlink;
+    uid_t st_uid;
+    gid_t st_gid;
+    dev_t st_rdev;
+    int __st_rdev_padding;
+    off_t st_size;
+    blksize_t st_blksize;
+    blkcnt_t st_blocks;
+    long st_atime_sec;
+    long st_atime_nsec;
+    long st_mtime_sec;
+    long st_mtime_nsec;
+    long st_ctime_sec;
+    long st_ctime_nsec;
+    ino_t st_ino;
 };

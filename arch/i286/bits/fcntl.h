@@ -16,6 +16,10 @@
 #define O_CLOEXEC   0x0000  /* Not applicable on OS/2 */
 #define O_DIRECTORY 0x0000  /* Not applicable on OS/2 */
 #define O_NOFOLLOW  0x0000  /* Not applicable on OS/2 */
+#define O_PATH      0x0000  /* Not applicable on OS/2 */
+#define O_SEARCH    0x0000  /* Not applicable on OS/2 */
+#define O_EVTONLY   0x0000  /* Not applicable on OS/2 */
+#define O_TMPFILE   0x0000  /* Not applicable on OS/2 */
 
 #define F_DUPFD     0
 #define F_GETFD     1
@@ -25,5 +29,11 @@
 #define F_GETLK     5
 #define F_SETLK     6
 #define F_SETLKW    7
+#define F_GETOWN    8
+#define F_SETOWN    9
+#define F_GETOWN_EX 10
+#define F_SETOWN_EX 11
+#define F_GETSIG    12
+#define F_SETSIG    13
 
 #define FD_CLOEXEC  1

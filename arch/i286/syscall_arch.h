@@ -50,8 +50,11 @@ static inline long __syscall6(long n, long a1, long a2, long a3, long a4, long a
     return __os2_syscall6(n, a1, a2, a3, a4, a5, a6);
 }
 
-#define __syscall_cp(...) __syscall(__VA_ARGS__)
 #define __syscall_cp_sysnr(n, ...) __syscall(n, __VA_ARGS__)
+
+/* __syscall_cp is defined as a macro by src/internal/syscall.h (line 58-59).
+ * The (__syscall_cp) syntax in __syscall_cp.c uses parentheses to prevent macro
+ * expansion, defining the real function. No inline function needed here. */
 
 /* OS/2-specific syscall numbers (stub values for compilation) */
 /* These are not real OS/2 syscall numbers - they exist only to allow compilation */
@@ -76,4 +79,51 @@ static inline long __syscall6(long n, long a1, long a2, long a3, long a4, long a
 #endif
 #ifndef SYS_exit_group
 #define SYS_exit_group SYS_exit
+#endif
+
+/* OS/2 File I/O syscall numbers */
+/* These map Linux syscall numbers to OS/2 API call numbers */
+/* The __os2_syscallN functions dispatch based on these numbers */
+
+/* File open: DosOpen(filename, action, fd) */
+#ifndef SYS_open
+#define SYS_open 70    /* Dos16Open */
+#endif
+
+/* File close: DosClose(fd) */
+#ifndef SYS_close
+#define SYS_close 59   /* Dos16Close */
+#endif
+
+/* File read: DosRead(fd, buf, count, &bytes_read) */
+#ifndef SYS_read
+#define SYS_read 79    /* DosIRead */
+#endif
+
+/* File write: DosWrite(fd, buf, count, &bytes_written) */
+#ifndef SYS_write
+#define SYS_write 87   /* DosIWrite */
+#endif
+
+/* File seek: DosChgFilePtr(fd, offset, method, &new_pos) */
+#ifndef SYS_lseek
+#define SYS_lseek 58   /* Dos16ChgFilePtr */
+#endif
+
+
+/* Additional syscall numbers needed by musl stdio */
+#ifndef SYS_readv
+#define SYS_readv (-10)
+#endif
+#ifndef SYS_writev
+#define SYS_writev (-11)
+#endif
+#ifndef SYS_readlinkat
+#define SYS_readlinkat (-12)
+#endif
+#ifndef SYS_close
+#define SYS_close 59
+#endif
+#ifndef SYS_open
+#define SYS_open 70
 #endif
