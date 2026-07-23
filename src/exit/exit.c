@@ -33,12 +33,18 @@ _Noreturn void exit(int code)
 	 * whose behaviors have traditionally been undefined by the
 	 * standards. Using a custom lock here avoids pulling in lock
 	 * machinery and lets us trap recursive calls while supporting
-	 * multiple threads contending to be the one to exit(). */
+	 * multiple threads contending to be the one to exit().
+	 *
+	 * On platforms without TLS (e.g. OS/2 1.x i286), __get_tp() returns 0
+	 * and __pthread_self() returns NULL, making the tid read garbage.
+	 * Skip the lock entirely in that case (single-threaded, no TLS). */
 	static volatile int exit_lock[1];
-	int tid =  __pthread_self()->tid;
-	int prev = a_cas(exit_lock, 0, tid);
-	if (prev == tid) a_crash();
-	else if (prev) for (;;) __sys_pause();
+	if (__get_tp()) {
+		int tid =  __pthread_self()->tid;
+		int prev = a_cas(exit_lock, 0, tid);
+		if (prev == tid) a_crash();
+		else if (prev) for (;;) __sys_pause();
+	}
 
 	__funcs_on_exit();
 	__libc_exit_fini();

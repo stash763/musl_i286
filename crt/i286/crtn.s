@@ -7,8 +7,8 @@ BITS 16
 
 segment _INIT CLASS=CODE
     add sp, 12
-    ret
+    retf
 
 segment _FINI CLASS=CODE
     add sp, 12
-    ret
+    retf

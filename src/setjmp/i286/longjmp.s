@@ -11,11 +11,11 @@ longjmp:
     push bp
     mov bp, sp
 
-    ; env pointer at [bp+4], val at [bp+8]
-    mov bx, [bp+4]
+    ; env pointer at [bp+6], val at [bp+10] (far call convention)
+    mov bx, [bp+6]
 
     ; If val is 0, use 1 instead
-    mov ax, [bp+8]
+    mov ax, [bp+10]
     or ax, ax
     jne .val_ok
     mov ax, 1
@@ -25,7 +25,7 @@ longjmp:
 
     ; Get saved IP from __jb[6] (offset 24, low word) before restoring BX
     mov ax, [bx+24]
-    push ax              ; save IP on stack for later ret
+    push ax              ; save IP on stack for later retf
 
     ; Restore DS from __jb[4] (offset 16, low word)
     mov ax, [bx+16]
@@ -53,4 +53,5 @@ longjmp:
     pop ax              ; pop val -> AX = return value
 
     ; Return to caller (simplified - doesn't jump to saved IP yet)
-    ret
+    pop bp
+    retf

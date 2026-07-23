@@ -13,8 +13,8 @@ setjmp:
     push bp
     mov bp, sp
 
-    ; env pointer at [bp+4]
-    mov bx, [bp+4]
+    ; env pointer at [bp+6] (far call: [bp+2]=ret IP, [bp+4]=ret CS, [bp+6]=arg)
+    mov bx, [bp+6]
 
     ; Save BX to __jb[0] (offset 0, low word)
     mov [bx], bx
@@ -42,7 +42,7 @@ setjmp:
     mov word [bx+22], 0
 
     ; Save return IP to __jb[6] (offset 24, low word)
-    ; The return address is at [bp+2] (for near calls)
+    ; The return address is at [bp+2] (ret IP) for far calls
     mov ax, [bp+2]
     mov [bx+24], ax
     mov word [bx+26], 0
@@ -50,4 +50,4 @@ setjmp:
     ; Return 0
     xor ax, ax
     pop bp
-    ret
+    retf
