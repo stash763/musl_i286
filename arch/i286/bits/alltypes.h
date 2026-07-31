@@ -1,6 +1,5 @@
-#define _REDIR_TIME64 1
 #define _Addr int
-#define _Int64 long long
+#define _Int64 int
 #define _Reg int
 
 #define __BYTE_ORDER 1234

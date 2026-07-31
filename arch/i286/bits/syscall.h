@@ -308,7 +308,7 @@
 #define SYS_mlock 999
 #define SYS_mlock2 999
 #define SYS_mlockall 999
-#define SYS_mmap2 999
+/* SYS_mmap2 intentionally undefined — defaults to SYS_mmap (41) in mmap.c and __init_tls.c */
 #define SYS_mount 999
 #define SYS_mq_getsetattr 999
 #define SYS_mq_notify 999

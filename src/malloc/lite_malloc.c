@@ -116,3 +116,9 @@ static void *default_malloc(size_t n)
 }
 
 weak_alias(default_malloc, malloc);
+
+void __libc_free(void *p)
+{
+}
+
+weak_alias(__libc_free, free);
